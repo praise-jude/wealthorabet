@@ -226,7 +226,7 @@ export default async function TipsPage({ searchParams }: PageProps<"/tips">) {
               {record.money.profit >= 0 ? "+" : "−"}₦{Math.abs(record.money.profit).toLocaleString("en-US")} ({record.money.profit >= 0 ? "+" : "−"}
               {Math.abs(record.money.roi * 100).toFixed(1)}%)
             </strong>
-            . Wins and losses included. First-half and corner tips have no bookmaker price stored, so they aren&apos;t in this money figure.
+            . Wins and losses included.
           </p>
         )}
         <p className="m-0 -mt-3 text-xs text-muted">Tips from Belgium, Turkey, Greece, Scotland and the lower divisions are tips only (no betting here), and their results come in 3–6 days after the match.</p>
