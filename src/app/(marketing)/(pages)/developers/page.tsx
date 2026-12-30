@@ -143,8 +143,6 @@ GET /api/v1/matches                  football from yesterday to 3 days ahead, wi
 GET /api/v1/predictions              every match in the next 48 hours: published chances, bookmakers' view, our model's view, prices, value pick
 GET /api/v1/matches/{id}             one match: win/draw/loss chances, over 2.5, both teams to score, likely scores, engine breakdown
 GET /api/v1/record                   tips record, the engine's live accuracy (vs bookmakers) and its backtest
-GET /api/v1/tips/corners             today's corner tips (over/under total corners) and their 30-day record
-GET /api/v1/tips/first-half          today's first-half tips (half-time result, first-half goals) and their record
 GET /api/v1/pro-record[?days=60]     the graded AI Tips Pro record: win rate, money result, every finished Pro tip`}</code>
         </div>
 

@@ -22,7 +22,7 @@ export async function GET(request: Request) {
       backtest: bt && { matches: bt.matches, hitRate: r4(bt.hitRate), baseHitRate: r4(bt.baseHitRate), logLoss: r4(bt.logLoss), baseLogLoss: r4(bt.baseLogLoss), brier: r4(bt.brier), baseBrier: r4(bt.baseBrier), updated: bt.at },
     },
     days: 30, won: r.won, lost: r.lost, hitRate: r.rate === null ? null : r.rate / 100,
-    // Everything the AI predicts: match, first-half and corner tips (won, lost and hitRate above are match tips).
+    // The headline record: match tips only (first-half and corner tips were removed on 31 Dec 2026).
     allTips: { won: all.won, lost: all.lost, hitRate: all.rate === null ? null : all.rate / 100, byType: all.parts.map((p) => ({ type: p.name, won: p.won, lost: p.lost, hitRate: p.rate === null ? null : p.rate / 100 })) },
     latest: r.recent.map((t) => ({ match: t.match, tip: t.label, result: t.result, score: t.score, kickoff: t.startsAt })),
   });
