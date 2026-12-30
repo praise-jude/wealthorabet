@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import Link from "next/link";
 import { FaCheck, FaGem, FaXmark } from "react-icons/fa6";
 import { site } from "@/lib/site";
@@ -20,6 +21,7 @@ export default async function ProRecordPage() {
   const r = await proRecord(60).catch(() => null);
   return (
     <section className="bg-page px-[clamp(16px,4vw,80px)] py-[clamp(28px,5vw,56px)]">
+      <BreadcrumbLd trail={[{ name: "Pro record", path: `/pro-record` }]} />
       <div className="mx-auto flex max-w-215 flex-col gap-6">
         <div className="flex flex-col gap-2">
           <span className="flex w-fit items-center gap-2 rounded-full bg-orange-tint px-3 py-1 text-xs font-extrabold tracking-wide text-orange">

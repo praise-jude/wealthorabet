@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { PartnerForm } from "@/components/landing/PartnerForm";
 import { site } from "@/lib/site";
 
@@ -18,6 +19,7 @@ const GAMES: [string, string][] = [
 export default function PartnersPage() {
   return (
     <section className="bg-page px-[clamp(16px,4vw,80px)] py-[clamp(32px,6vw,64px)]">
+      <BreadcrumbLd trail={[{ name: "Partners", path: `/partners` }]} />
       <div className="mx-auto flex max-w-[860px] flex-col gap-8">
         <div className="flex flex-col gap-2">
           <h1 className="m-0 text-[clamp(26px,4vw,40px)] font-extrabold">Games for operators</h1>

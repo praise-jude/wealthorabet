@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { ButtonLink } from "@/components/ui/Button";
 import { Stars } from "@/components/Reviews";
 import { formatMoney } from "@/lib/format";
@@ -23,6 +24,7 @@ export default async function ProofPage() {
   const [p, wins, reviews] = await Promise.all([ttl("proof", 5 * 60_000, () => proofNumbers()), bigWins(8, 10_000_00).catch(() => []), approvedReviews(12)]);
   return (
     <section className="bg-page px-[clamp(16px,4vw,80px)] py-[clamp(32px,6vw,64px)]">
+      <BreadcrumbLd trail={[{ name: "Proof", path: `/proof` }]} />
       <div className="mx-auto flex max-w-[900px] flex-col gap-8">
         <div className="flex flex-col gap-2">
           <h1 className="m-0 text-[clamp(26px,4vw,40px)] font-extrabold">Our record, in the open</h1>

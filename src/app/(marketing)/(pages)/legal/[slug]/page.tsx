@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { notFound } from "next/navigation";
 import { legalDocs } from "@/lib/data/legal";
 import { formatPhone, site, whatsappUrl } from "@/lib/site";
@@ -24,6 +25,7 @@ export default async function LegalPage({ params }: PageProps<"/legal/[slug]">) 
 
   return (
     <section className="px-[clamp(20px,4vw,80px)] py-[clamp(48px,8vw,96px)]">
+      <BreadcrumbLd trail={[{ name: doc.title, path: `/legal/${slug}` }]} />
       <article className="mx-auto flex max-w-[780px] flex-col gap-5">
         <span className="text-[13px] font-semibold tracking-[.2em] text-orange">LEGAL</span>
         <h1 className="m-0 text-[clamp(28px,3.5vw,40px)] font-extrabold">{doc.title}</h1>

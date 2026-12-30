@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { FaChartLine, FaCheck, FaFutbol, FaUsers } from "react-icons/fa6";
 import { ButtonLink } from "@/components/ui/Button";
 import { site } from "@/lib/site";
@@ -31,6 +32,7 @@ export default async function AdvertisePublicPage() {
   ];
   return (
     <section className="bg-page px-[clamp(16px,4vw,80px)] py-[clamp(32px,6vw,64px)]">
+      <BreadcrumbLd trail={[{ name: "Advertise", path: `/advertise` }]} />
       <div className="mx-auto flex max-w-[960px] flex-col gap-8">
         <div className="flex flex-col gap-2">
           <h1 className="m-0 text-[clamp(26px,4vw,40px)] font-extrabold">Advertise to football fans across Nigeria</h1>

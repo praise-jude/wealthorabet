@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import Link from "next/link";
 import { FaEnvelope, FaWhatsapp } from "react-icons/fa6";
 import { HelpSearch } from "@/components/landing/HelpSearch";
@@ -21,6 +22,7 @@ export default function HelpPage() {
   };
   return (
     <section className="bg-page px-[clamp(20px,4vw,80px)] py-[clamp(48px,7vw,88px)]">
+      <BreadcrumbLd trail={[{ name: "Help centre", path: `/help` }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq).replace(/</g, "\\u003c") }} />
       <div className="mx-auto flex max-w-[820px] flex-col gap-8">
         <div className="flex flex-col gap-2">

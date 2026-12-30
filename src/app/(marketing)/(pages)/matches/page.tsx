@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { TelegramJoin } from "@/components/TelegramJoin";
@@ -65,6 +66,7 @@ export default async function MatchesPage() {
 
   return (
     <section className="bg-page px-[clamp(16px,4vw,80px)] py-[clamp(32px,6vw,64px)]">
+      <BreadcrumbLd trail={[{ name: "Matches", path: "/matches" }]} />
       <div className="mx-auto flex max-w-[900px] flex-col gap-6">
         <div className="flex flex-col gap-2">
           <h1 className="m-0 text-[clamp(26px,4vw,40px)] font-extrabold">Football: live scores, fixtures and results</h1>

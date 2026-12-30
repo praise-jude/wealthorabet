@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { site } from "@/lib/site";
@@ -36,6 +37,7 @@ export default async function ResultsDay({ params }: { params: Promise<{ day: st
   const today = lagosDay(clockNow());
   return (
     <section className="bg-page px-[clamp(16px,4vw,80px)] py-[clamp(32px,6vw,64px)]">
+      <BreadcrumbLd trail={[{ name: "Results", path: `/results` }, { name: day, path: `/results/${day}` }]} />
       <div className="mx-auto flex max-w-190 flex-col gap-5">
         <nav aria-label="Breadcrumb" className="flex flex-wrap gap-x-2 text-sm">
           <Link href="/matches" prefetch={false}>Matches</Link>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { clockNow } from "@/lib/virtual";
@@ -23,6 +24,7 @@ export default function ResultsIndex() {
   const days = Array.from({ length: RESULT_DAYS + 1 }, (_, i) => lagosDay(today - i * 86_400_000));
   return (
     <section className="bg-page px-[clamp(16px,4vw,80px)] py-[clamp(32px,6vw,64px)]">
+      <BreadcrumbLd trail={[{ name: "Results", path: `/results` }]} />
       <div className="mx-auto flex max-w-190 flex-col gap-5">
         <h1 className="m-0 text-[clamp(26px,4vw,36px)] font-extrabold">Football results by day</h1>
         <p className="m-0 text-body">Every match we covered, with the final score and the prediction our AI made before kick-off. For today&apos;s games and live scores, see <Link href="/matches">Matches</Link>.</p>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbLd } from "@/components/BreadcrumbLd";
 import { BattleTable } from "@/components/BattleTable";
 import { ButtonLink } from "@/components/ui/Button";
 import { TelegramJoin } from "@/components/TelegramJoin";
@@ -28,6 +29,7 @@ export default async function PublicBattlePage() {
 
   return (
     <section className="bg-page px-[clamp(16px,4vw,80px)] py-[clamp(32px,6vw,64px)]">
+      <BreadcrumbLd trail={[{ name: "Tipster Battle", path: `/battle` }]} />
       <div className="mx-auto flex max-w-[820px] flex-col gap-6">
         <div className="flex flex-col gap-2">
           <span className="w-fit rounded-full bg-orange-tint px-3 py-1 text-xs font-bold uppercase tracking-wide text-orange">Free to play</span>
