@@ -34,15 +34,15 @@ export const TIPS_PER_DAY = 10;
 export const PRO_TIPS_PER_DAY = 10;
 const MIN_CHANCE = 0.55, MAX_CHANCE = 0.85;
 /**
- * Pro tips are 90%+ since 21 Dec 2026 (was 85%+; owner's rule: win rate and trust first, however few tips). Backtest of 31 Oct 2026, 5,832 matches over two
+ * Pro tips are 80%+ since 31 Dec 2026 (owner's request: less strict, more tips; 90%+ from 21 Dec, was 85%+; owner's rule: win rate and trust first, however few tips). Backtest of 31 Oct 2026, 5,832 matches over two
  * seasons in 8 leagues: the chances are honest (rated 80–85% won 83.5%), so an 80% Pro still loses about 1 tip in 6, while 85–90% won
  * 90.4% and 90%+ won 95.7%. Those picks pay little (odds about 1.05–1.15), so they suit a 2–3 pick slip. Free tips need 65%+.
  * On a day with fewer than PRO_MIN_PER_DAY such picks, the best picks from PRO_FALLBACK_CHANCE up are used, so members still get a tip.
  */
-export const PRO_MIN_CHANCE = 0.90;
-const PRO_FALLBACK_CHANCE = 0.85, PRO_MAX_CHANCE = 0.96, PRO_MIN_PER_DAY = 2;
+export const PRO_MIN_CHANCE = 0.80;
+const PRO_FALLBACK_CHANCE = 0.80, PRO_MAX_CHANCE = 0.96, PRO_MIN_PER_DAY = 2;
 /** The first tips day under the 90%+ Pro rule (raised from 85% on 21 Dec 2026, owner's request: highest-confidence tips); the Pro record shows this rule's results on their own as well as the full history. */
-export const PRO_RULE_SINCE = "2026-12-22";
+export const PRO_RULE_SINCE = "2026-12-31";
 /** The highest the AI's self-check may raise the Pro line. */
 const PRO_MAX_LINE = 0.925;
 const PRO_MIN_ODDS = 105, PRO_MAX_SAFE = 6, PRO_MAX_KIND = 2, FREE_MIN_CHANCE = 0.65; // free line back to 65% on 30 Dec 2026: at 70% days like Boxing Day had no free tip at all
@@ -321,7 +321,7 @@ export async function tipsRecord(days = 30, now = Date.now()) {
 export type TipGuard = { v?: number; proLine: number; blocked: string[]; note: string; at: string | null; pro30: { n: number; won: number } | null; calAuto?: boolean; calTest?: { n: number; cal: number; book: number } | null };
 const GUARD = "tipGuard";
 /** Bumped when the rules change, so the day's check runs again at once under the new rules (3: the 85% Pro rule; 4: faster pause of a failing pick type; 5: the 90% Pro rule). */
-const GUARD_V = 5;
+const GUARD_V = 6;
 const NO_GUARD: TipGuard = { proLine: PRO_MIN_CHANCE, blocked: [], note: "No checks yet.", at: null, pro30: null };
 
 export async function tipGuard(): Promise<TipGuard> {
@@ -368,8 +368,8 @@ export async function updateTipGuard(now = Date.now()): Promise<TipGuard> {
   let proLine = prev.v === GUARD_V ? prev.proLine : PRO_MIN_CHANCE;
   if (pro.length >= 20) {
     const rate = won / pro.length;
-    if (rate < 0.90 && proLine < PRO_MAX_LINE) { proLine = Math.min(PRO_MAX_LINE, Math.round((proLine + 0.025) * 1000) / 1000); notes.push(`Pro won ${Math.round(rate * 100)}% of ${pro.length}: line raised to ${Math.round(proLine * 100)}%`); }
-    else if (rate >= 0.96 && proLine > PRO_MIN_CHANCE) { proLine = Math.max(PRO_MIN_CHANCE, Math.round((proLine - 0.025) * 1000) / 1000); notes.push(`Pro won ${Math.round(rate * 100)}% of ${pro.length}: line eased to ${Math.round(proLine * 100)}%`); }
+    if (rate < 0.80 && proLine < PRO_MAX_LINE) { proLine = Math.min(PRO_MAX_LINE, Math.round((proLine + 0.025) * 1000) / 1000); notes.push(`Pro won ${Math.round(rate * 100)}% of ${pro.length}: line raised to ${Math.round(proLine * 100)}%`); }
+    else if (rate >= 0.90 && proLine > PRO_MIN_CHANCE) { proLine = Math.max(PRO_MIN_CHANCE, Math.round((proLine - 0.025) * 1000) / 1000); notes.push(`Pro won ${Math.round(rate * 100)}% of ${pro.length}: line eased to ${Math.round(proLine * 100)}%`); }
   }
   // Calibration for the tips switches itself: on once the live test (engine_preds since calSince) beats the bookmakers by 0.002+
   // log loss over 100+ graded matches, off again when it doesn't.

@@ -1,8 +1,6 @@
 import "server-only";
 import { listAll, Q } from "./appwrite";
 import { tipsRecord } from "./aitips";
-import { cornerTips } from "./corners";
-import { halfTips } from "./halftips";
 
 /**
  * The public scoreboard on /tips: everything the AI predicts counted together: match tips (free and Pro), first-half tips and corner
@@ -19,7 +17,7 @@ type Corner = { won: number; lost: number; recent: { id: string; line: number; p
 const decided = (r: string) => r === "won" || r === "lost";
 const rateOf = (won: number, lost: number) => (won + lost ? Math.round((won / (won + lost)) * 100) : null);
 
-export function predictionBoard(main: Main, half: Half, corners: Corner) {
+export function predictionBoard(main: Main) {
   // The headline record is match tips only. First-half and corner tips are beta side tips: they keep their own record on /tips.
   const won = main.won, lost = main.lost;
   const part = (name: BoardKind, x: { won: number; lost: number }) => ({ name, won: x.won, lost: x.lost, rate: rateOf(x.won, x.lost) });
@@ -30,16 +28,14 @@ export function predictionBoard(main: Main, half: Half, corners: Corner) {
   return {
     won, lost, rate: rateOf(won, lost),
     parts: [part("Match", main)],
-    side: [part("First half", half), part("Corners", corners)],
     recent: rows.sort((a, b) => b.startsAt.localeCompare(a.startsAt)),
   };
 }
 
 /** The 30-day record with all three kinds counted (keeps tipsRecord's money and recent fields, which are match tips only). */
 export async function allTipsRecord(days = 30, now = Date.now()) {
-  const empty = { today: [], recent: [], won: 0, lost: 0 };
-  const [main, half, corners] = await Promise.all([tipsRecord(days, now), halfTips(now, days).catch(() => empty), cornerTips(now, days).catch(() => empty)]);
-  const board = predictionBoard(main, half, corners);
+  const main = await tipsRecord(days, now);
+  const board = predictionBoard(main);
   return { ...main, won: board.won, lost: board.lost, rate: board.rate, parts: board.parts };
 }
 

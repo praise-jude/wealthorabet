@@ -39,8 +39,6 @@ import { sendProReminders, sendProWinBack } from "./proreminders";
 import { sendKycReminders } from "./kycreminder";
 import { socialRun } from "./social";
 import { archiveRun, settleMinuteMarkets, writeRoundups } from "./scores";
-import { gradeCornerTips, makeCornerTips } from "./corners";
-import { gradeHalfTips, makeHalfTips } from "./halftips";
 import { removeExpiredPro } from "./prochannel";
 import { aiOff, gameOff } from "./gamecontrols";
 import { weekKey, weekStart } from "../lib/vip";
@@ -113,12 +111,7 @@ export async function runHousekeeping(): Promise<Record<string, number>> {
   await step("readArticles", () => ensureDailyArticles());
   await step("aiTips", () => ensureTips());
   await step("aiTipsGraded", () => gradeTips());
-  // Corner tips (information): made once a day, graded when the stats file has the match.
-  await step("cornerTips", () => makeCornerTips());
-  await step("cornerTipsGraded", () => gradeCornerTips());
-  // First-half tips (information, own record): made once a day, graded from the half-time score.
-  await step("halfTips", () => makeHalfTips());
-  await step("halfTipsGraded", () => gradeHalfTips());
+  // Corner and first-half tips are no longer made (owner's decision, 31 Dec 2026); their old rows stay in the database.
   await step("aiTipsTelegram", async () => (await postTipsToTelegram()).length);
   await step("aiTipsDigest", () => sendTipsDigest());
   // Monday: the weekly AI report to the admin chat (records, money result, what the AI changed by itself).
