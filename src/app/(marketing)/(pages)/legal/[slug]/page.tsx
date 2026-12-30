@@ -13,7 +13,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/legal/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const doc = legalDocs[slug];
-  return { title: doc?.title, description: doc?.summary };
+  if (!doc) return { title: "Legal" };
+  return { title: doc.title, description: `${doc.summary} ${site.name} legal documents, last updated ${doc.updated}.`, alternates: { canonical: `${site.url}/legal/${slug}` } };
 }
 
 export default async function LegalPage({ params }: PageProps<"/legal/[slug]">) {

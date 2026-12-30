@@ -8,13 +8,20 @@ import { site, whatsappUrl } from "@/lib/site";
 import { EmailLink, EmailText } from "@/components/ui/EmailLink";
 
 export const metadata: Metadata = {
-  title: "Help centre",
-  description: "Answers about betting, deposits, withdrawals, cash out, free bets, two-step login and safer gambling at Wealthora Bet.",
+  title: "Help centre: deposits, withdrawals, cash out and safer gambling",
+  description: "Answers about betting, deposits, withdrawals, cash out, free bets, ID verification, two-step login and safer gambling at Wealthora Bet, Nigeria.",
+  alternates: { canonical: `${site.url}/help` },
 };
 
 export default function HelpPage() {
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: help.flatMap((t) => t.items).map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
+  };
   return (
     <section className="bg-page px-[clamp(20px,4vw,80px)] py-[clamp(48px,7vw,88px)]">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faq).replace(/</g, "\\u003c") }} />
       <div className="mx-auto flex max-w-[820px] flex-col gap-8">
         <div className="flex flex-col gap-2">
           <h1 className="m-0 text-[clamp(28px,4vw,40px)] font-extrabold">Help centre</h1>

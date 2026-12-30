@@ -165,6 +165,18 @@ export default async function TipsPage({ searchParams }: PageProps<"/tips">) {
 
   return (
     <section className="bg-page px-[clamp(16px,4vw,80px)] py-[clamp(32px,6vw,72px)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@graph": [
+              { "@type": "WebPage", name: `Football tips for ${longDay(day)}`, url: `${site.url}/tips`, isPartOf: { "@type": "WebSite", name: site.name, url: site.url } },
+              { "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: site.url }, { "@type": "ListItem", position: 2, name: "Football tips", item: `${site.url}/tips` }] },
+            ],
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <div className="mx-auto flex max-w-[960px] flex-col gap-8">
         <div className="flex flex-col gap-3">
           <span className="inline-flex w-fit items-center gap-2 rounded-full bg-orange-tint px-3 py-1 text-xs font-bold uppercase tracking-wide text-orange">

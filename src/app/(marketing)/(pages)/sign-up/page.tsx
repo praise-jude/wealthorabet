@@ -3,10 +3,15 @@ import { redirect } from "next/navigation";
 import { AuthForm } from "@/components/landing/AuthForm";
 import { AuthPanel } from "@/components/landing/PhotoBanners";
 import { photos } from "@/lib/data/photos";
+import { site } from "@/lib/site";
 import { getCurrentUser } from "@/server/auth";
 import { getDict } from "@/server/lang";
 
-export const metadata: Metadata = { title: "Create account" };
+export const metadata: Metadata = {
+  title: "Create your free account",
+  description: `Join ${site.name} free: free AI football tips, live odds and a demo balance to practise. 18+ only, bet responsibly.`,
+  alternates: { canonical: `${site.url}/sign-up` },
+};
 const AFTER_SIGN_UP = ["/dashboard/agent"];
 
 export default async function SignUpPage({ searchParams }: PageProps<"/sign-up">) {
