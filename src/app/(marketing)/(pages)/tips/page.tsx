@@ -14,7 +14,7 @@ import { matchPath, matchSlug } from "@/server/matchpages";
 import { ensureTips, gradeTips, proAcca, proTipCount, tipsDay, tipsFor, tipsRecord, yesterdayResults, type Tip } from "@/server/aitips";
 import { proUntil } from "@/server/tipspro";
 import { TipsAlertButton } from "@/components/TipsAlertButton";
-import { predictionBoard, sideTipsOn } from "@/server/tipsboard";
+import { predictionBoard } from "@/server/tipsboard";
 import { vapidKeys } from "@/server/push";
 import { AdSlot } from "@/components/AdSlot";
 import { ProTipsCard } from "@/components/ProTipsCard";
@@ -155,16 +155,13 @@ export default async function TipsPage({ searchParams }: PageProps<"/tips">) {
   const pushKey = wantsAlert ? ((await vapidKeys().catch(() => null))?.publicKey ?? null) : null;
   // "Share our results": yesterday's graded tips, free and Pro, as a WhatsApp message (only when the day went well).
   const yd = await yesterdayResults().catch(() => null);
-  const ydSide = yd ? await sideTipsOn(yd.day).catch(() => null) : null;
-  const ydAll = yd ? { n: yd.free.n + yd.pro.n + (ydSide?.half.n ?? 0) + (ydSide?.corners.n ?? 0), won: yd.free.won + yd.pro.won + (ydSide?.half.won ?? 0) + (ydSide?.corners.won ?? 0) } : null;
+  const ydAll = yd ? { n: yd.free.n + yd.pro.n, won: yd.free.won + yd.pro.won } : null;
   const resultsShare =
     yd && ydAll && ydAll.n >= 3 && ydAll.won / ydAll.n >= 0.6
       ? [
           `✅ Wealthora AI Tips won ${ydAll.won} of ${ydAll.n} yesterday (${longDay(yd.day)})`,
           yd.free.n ? `• Free tips: ${yd.free.won} of ${yd.free.n}` : "",
           yd.pro.n ? `• 💎 Pro tips: ${yd.pro.won} of ${yd.pro.n}` : "",
-          ydSide?.half.n ? `• First-half tips: ${ydSide.half.won} of ${ydSide.half.n}` : "",
-          ydSide?.corners.n ? `• Corner tips: ${ydSide.corners.won} of ${ydSide.corners.n}` : "",
           `Every tip, won or lost, is on our record. Today's free tips: ${site.url}/tips${viewer ? `?ref=${viewer.referralCode}` : ""}`,
           "18+ · predictions, not guarantees",
         ].filter(Boolean).join("\n")
@@ -215,16 +212,6 @@ export default async function TipsPage({ searchParams }: PageProps<"/tips">) {
             <span className="text-2xl font-extrabold tabular-nums sm:text-3xl text-danger">{board.lost}</span>
           </div>
         </div>
-        <ul className="m-0 -mt-3 grid list-none grid-cols-1 gap-2 p-0 sm:grid-cols-3" aria-label="Record by type of tip">
-          {board.parts.map((p) => (
-            <li key={p.name} className="flex items-center justify-between gap-2 rounded-lg bg-field px-3 py-2 text-sm">
-              <span className="font-bold">{p.name === "Match" ? "Match tips" : p.name === "First half" ? "First-half tips" : "Corner tips"}</span>
-              <span className="tabular-nums text-body">
-                {p.rate === null ? "–" : `${p.rate}%`} · {p.won} won, {p.lost} lost
-              </span>
-            </li>
-          ))}
-        </ul>
         {record.money && (
           <p className="m-0 -mt-3 text-sm text-body">
             ₦1,000 on each of the last {record.money.bets} match tips at the odds shown (average {record.money.avgOdds.toFixed(2)}) would be{" "}
@@ -314,7 +301,7 @@ export default async function TipsPage({ searchParams }: PageProps<"/tips">) {
                     ))}
                   </ul>
                 )}
-                <p className="m-0 text-xs text-muted">Counted in our record above. These chances come from our model alone, without a bookmaker price to check them.</p>
+                <p className="m-0 text-xs text-muted">Shown on its own, not part of the match-tip record above. These chances come from our model alone, without a bookmaker price to check them.</p>
               </div>
             )}
             {(ct.today.length > 0 || ct.won + ct.lost > 0) && (
@@ -337,7 +324,7 @@ export default async function TipsPage({ searchParams }: PageProps<"/tips">) {
                     ))}
                   </ul>
                 )}
-                <p className="m-0 text-xs text-muted">Counted in our record above once graded, a few days after each match, when the corner counts are published.</p>
+                <p className="m-0 text-xs text-muted">Shown on its own, not part of the match-tip record above. Graded a few days after each match, when the corner counts are published.</p>
               </div>
             )}
             {!pro && lockedPro > 0 && (

@@ -20,17 +20,17 @@ const decided = (r: string) => r === "won" || r === "lost";
 const rateOf = (won: number, lost: number) => (won + lost ? Math.round((won / (won + lost)) * 100) : null);
 
 export function predictionBoard(main: Main, half: Half, corners: Corner) {
-  const won = main.won + half.won + corners.won, lost = main.lost + half.lost + corners.lost;
+  // The headline record is match tips only. First-half and corner tips are beta side tips: they keep their own record on /tips.
+  const won = main.won, lost = main.lost;
   const part = (name: BoardKind, x: { won: number; lost: number }) => ({ name, won: x.won, lost: x.lost, rate: rateOf(x.won, x.lost) });
   // A few of each kind, so corner results (which arrive days late) aren't pushed off the list by newer match tips.
   const rows: BoardRow[] = [
-    ...main.recent.filter((t) => decided(t.result)).slice(0, 8).map((t): BoardRow => ({ id: t.id, kind: "Match", label: t.label, match: t.match, result: t.result, score: t.score, startsAt: t.startsAt })),
-    ...half.recent.filter((t) => decided(t.result)).slice(0, 4).map((t): BoardRow => ({ id: t.id, kind: "First half", label: t.label, match: t.match, result: t.result, score: t.ht ? `HT ${t.ht}` : null, startsAt: t.startsAt })),
-    ...corners.recent.filter((t) => decided(t.result)).slice(0, 4).map((t): BoardRow => ({ id: t.id, kind: "Corners", label: `${t.pick === "under" ? "Under" : "Over"} ${t.line} corners`, match: t.match, result: t.result, score: t.actual != null ? `${t.actual} corners` : null, startsAt: t.startsAt })),
+    ...main.recent.filter((t) => decided(t.result)).slice(0, 12).map((t): BoardRow => ({ id: t.id, kind: "Match", label: t.label, match: t.match, result: t.result, score: t.score, startsAt: t.startsAt })),
   ];
   return {
     won, lost, rate: rateOf(won, lost),
-    parts: [part("Match", main), part("First half", half), part("Corners", corners)],
+    parts: [part("Match", main)],
+    side: [part("First half", half), part("Corners", corners)],
     recent: rows.sort((a, b) => b.startsAt.localeCompare(a.startsAt)),
   };
 }

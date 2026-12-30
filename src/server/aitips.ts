@@ -45,7 +45,7 @@ const PRO_FALLBACK_CHANCE = 0.85, PRO_MAX_CHANCE = 0.96, PRO_MIN_PER_DAY = 2;
 export const PRO_RULE_SINCE = "2026-12-22";
 /** The highest the AI's self-check may raise the Pro line. */
 const PRO_MAX_LINE = 0.925;
-const PRO_MIN_ODDS = 105, PRO_MAX_SAFE = 6, PRO_MAX_KIND = 2, FREE_MIN_CHANCE = 0.70;
+const PRO_MIN_ODDS = 105, PRO_MAX_SAFE = 6, PRO_MAX_KIND = 2, FREE_MIN_CHANCE = 0.65; // free line back to 65% on 30 Dec 2026: at 70% days like Boxing Day had no free tip at all
 /**
  * No tip at odds under 1.35: there the bookmaker's margin takes most of the win, so even a well-judged 75% tip loses money over
  * time (the record showed 73% hits but -14.5% at average odds 1.33 on 2026-10-15). Outcomes without a price are unaffected.

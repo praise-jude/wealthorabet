@@ -12,7 +12,7 @@ import { getAdminOverview } from "@/server/queries/admin";
 import { getSettings } from "@/server/settings";
 import { can } from "@/server/rbac";
 import { TrafficCard } from "@/components/admin/TrafficCard";
-import { trafficReport } from "@/server/traffic";
+import { onlineNow, trafficReport } from "@/server/traffic";
 import { DataCostCard } from "@/components/admin/DataCostCard";
 import { proThisMonth } from "@/server/tipspro";
 import { get } from "@/server/appwrite";
@@ -33,8 +33,8 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
   const { days: daysParam } = await searchParams;
   const days = [7, 30, 90].includes(Number(daysParam)) ? Number(daysParam) : 30;
   const money = can(admin.role, "payments.read");
-  const [o, traffic, pro, cfg, pb, lowRow, kb] = await Promise.all([
-    getAdminOverview(admin, days), trafficReport().catch(() => null), proThisMonth().catch(() => null), getSettings(),
+  const [o, traffic, online, pro, cfg, pb, lowRow, kb] = await Promise.all([
+    getAdminOverview(admin, days), trafficReport().catch(() => null), onlineNow().catch(() => null), proThisMonth().catch(() => null), getSettings(),
     // The Paybeta wallet pays for members' airtime, data and bills: shown so it can be topped up before it runs out.
     paybetaEnabled() && money ? paybetaBalance().catch(() => null) : Promise.resolve(null),
     get<{ value: string }>("settings", "billsLowBalance").catch(() => null),
@@ -46,6 +46,22 @@ export default async function AdminOverviewPage({ searchParams }: PageProps<"/ad
 
   return (
     <>
+      {traffic && (
+        <section aria-label="Visitors" className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {([
+            ["Online now", online ? online.rows.length : null, "on the site or app this minute", "/admin/online"],
+            ["Visitors today", traffic.visitors.today, `${traffic.visits.today.toLocaleString("en-US")} visits`, null],
+            ["Visitors, 7 days", traffic.visitors.week, `${traffic.visits.week.toLocaleString("en-US")} visits`, null],
+            ["Visitors, 30 days", traffic.visitors.month, `${traffic.visits.month.toLocaleString("en-US")} visits`, null],
+          ] as [string, number | null, string, string | null][]).map(([label, value, sub, href]) => (
+            <Card key={label} className="flex flex-col gap-1 p-4">
+              <span className="text-xs font-bold uppercase tracking-wide text-muted">{label}</span>
+              <span className="text-3xl font-extrabold tabular-nums">{value === null ? "–" : value.toLocaleString("en-US")}</span>
+              {href ? <Link prefetch={false} href={href} className="text-xs font-semibold">{sub} →</Link> : <span className="text-xs text-muted">{sub}</span>}
+            </Card>
+          ))}
+        </section>
+      )}
       <section aria-label="Key metrics" className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,170px),1fr))] gap-3">
         {o.metrics.map((m) => (
           <Card key={m.label} className="flex flex-col gap-1.5 p-4">
