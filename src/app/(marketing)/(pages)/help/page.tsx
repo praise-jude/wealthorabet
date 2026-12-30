@@ -8,7 +8,7 @@ import { site, whatsappUrl } from "@/lib/site";
 import { EmailLink, EmailText } from "@/components/ui/EmailLink";
 
 export const metadata: Metadata = {
-  title: "Help centre: deposits, withdrawals, cash out and safer gambling",
+  title: "Help centre: deposits, withdrawals, cash out",
   description: "Answers about betting, deposits, withdrawals, cash out, free bets, ID verification, two-step login and safer gambling at Wealthora Bet, Nigeria.",
   alternates: { canonical: `${site.url}/help` },
 };
