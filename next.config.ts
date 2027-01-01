@@ -40,8 +40,9 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["pg"],
   reactStrictMode: true,
   compress: true,
-  // The site's CSS goes inside each page instead of separate files, so a phone can draw the page without waiting for them.
-  experimental: { inlineCss: true },
+  // CSS stays a separate, cached file. Inlining it (experimental.inlineCss) sent the whole 110 KB stylesheet twice in every
+  // page (once as <style>, once again inside the page's data for client navigation): 564 KB of HTML on the homepage, which
+  // held the phone test's first paint at 1.8 s.
 
   images: {
     formats: ["image/avif", "image/webp"],
