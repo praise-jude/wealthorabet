@@ -15,7 +15,7 @@ export const site = {
   xHandle: "wealthorabet",
   xUrl: "https://x.com/wealthorabet",
   /** The Royalman community on Discord (Royalman Digital Concepts' server; Wealthora has its own 18+ channel there). */
-  discordUrl: "https://discord.gg/3rr7SfSXB",
+  discordUrl: "https://discord.gg/pFzY8fZCc5",
 } as const;
 
 /** "2348053774667" → "+234 805 377 4667" (Nigerian and US/Canada formats; other numbers fall back to +digits). */
